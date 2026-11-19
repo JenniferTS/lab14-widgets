@@ -43,7 +43,11 @@ class SimpleWidgetContent : GlanceAppWidget() {
                     text = "Página Principal",
                     onClick = actionStartActivity<MainActivity>()
                 )
-
+                Button(
+                    text = "Ver rutas",
+                    modifier = GlanceModifier.padding(start = 8.dp),
+                    onClick = actionStartActivity<RutasActivity>()
+                )
             }
         }
     }
