@@ -20,6 +20,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".RutasActivity"
+            android:exported="false"
+            android:label="Rutas" />
+
         <receiver
             android:name=".SimpleWidget"
             android:exported="true">
