@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -27,7 +28,10 @@ class RutasActivity : ComponentActivity() {
         setContent {
             Lab14Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { padding ->
-                    ListaRutas(modifier = Modifier.padding(padding))
+                    ListaRutas(
+                        destacada = intent.getStringExtra("ruta_id"),
+                        modifier = Modifier.padding(padding)
+                    )
                 }
             }
         }
@@ -35,7 +39,7 @@ class RutasActivity : ComponentActivity() {
 }
 
 @Composable
-fun ListaRutas(modifier: Modifier = Modifier) {
+fun ListaRutas(destacada: String? = null, modifier: Modifier = Modifier) {
     LazyColumn(
         modifier = modifier.fillMaxSize().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -48,7 +52,13 @@ fun ListaRutas(modifier: Modifier = Modifier) {
             )
         }
         items(rutasArequipa) { ruta ->
-            Card(modifier = Modifier.fillMaxWidth()) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
+                    containerColor = if (ruta.id == destacada) MaterialTheme.colorScheme.primaryContainer
+                    else MaterialTheme.colorScheme.surfaceVariant
+                )
+            ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(ruta.nombre, style = MaterialTheme.typography.titleMedium)
                     Text("${ruta.origen} → ${ruta.destino}")
