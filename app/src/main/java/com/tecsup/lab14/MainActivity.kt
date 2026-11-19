@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import android.content.Intent
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -30,6 +32,12 @@ class MainActivity : ComponentActivity() {
                     ) {
                         Text("Página principal", style = MaterialTheme.typography.headlineMedium)
                         Text("Lab 14: Widgets con Glance", style = MaterialTheme.typography.bodyLarge)
+                        Button(
+                            onClick = { startActivity(Intent(this@MainActivity, RutasActivity::class.java)) },
+                            modifier = Modifier.padding(top = 16.dp)
+                        ) {
+                            Text("Ver rutas")
+                        }
                     }
                 }
             }
