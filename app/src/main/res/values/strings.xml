@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Lab14 Widgets</string>
+    <string name="widget_proximo_micro_descripcion">Próximo micro de tu ruta favorita en Arequipa</string>
+    <string name="widget_cargando">Cargando…</string>
 </resources>
